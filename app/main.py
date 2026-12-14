@@ -2,6 +2,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from app.services import application_exists
+import os
 
 app = FastAPI(
     title="Terabits DevOps PoC",
@@ -20,10 +21,13 @@ applications = []
 
 @app.get("/health")
 def health_check():
-    raise HTTPException(
-        status_code=500,
-        detail="Simulated health check failure"
-    )
+    if os.getenv("SIMULATE_HEALTH_FAILURE") == "true":
+        raise HTTPException(
+            status_code=500,
+            detail="Simulated health check failure"
+        )
+
+    return {"status": "healthy"}
 
 
 @app.post("/applications", status_code=201)
