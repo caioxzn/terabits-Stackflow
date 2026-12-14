@@ -78,13 +78,14 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Configurar simulação
+$env:IMAGE_TAG = $ImageTag
+
 if ($SimulateHealthFailure) {
     $env:SIMULATE_HEALTH_FAILURE = "true"
 }
 else {
     $env:SIMULATE_HEALTH_FAILURE = "false"
 }
-
 # Iniciar nova versão
 Write-Host "`nIniciando nova versão..."
 
@@ -96,6 +97,16 @@ if ($DeployStarted) {
     Write-Host "`nAguardando validação de saúde..."
 
     $HealthStatus = Wait-ForHealthCheck
+    $RunningImage = docker inspect --format='{{.Config.Image}}' $ContainerName
+
+$ExpectedImage = "ghcr.io/caioxzn/terabits-stackflow:$ImageTag"
+
+if ($RunningImage -ne $ExpectedImage) {
+    Write-Host "ERRO: A imagem em execução não corresponde à versão solicitada."
+    Write-Host "Esperada: $ExpectedImage"
+    Write-Host "Encontrada: $RunningImage"
+    $HealthStatus = "image-mismatch"
+}
 
     if ($HealthStatus -eq "healthy") {
 
@@ -118,6 +129,7 @@ else {
 # Rollback
 Write-Host "`nIniciando rollback..."
 
+$env:IMAGE_TAG = $PreviousTag
 $env:SIMULATE_HEALTH_FAILURE = "false"
 
 docker compose -f $ComposeFile up -d --force-recreate
