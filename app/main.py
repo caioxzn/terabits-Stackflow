@@ -20,7 +20,10 @@ applications = []
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    raise HTTPException(
+        status_code=500,
+        detail="Simulated health check failure"
+    )
 
 
 @app.post("/applications", status_code=201)
