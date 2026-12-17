@@ -106,6 +106,7 @@ O deploy é executado exclusivamente após um push na `main`, utilizando um runn
 | GHCR | Armazenamento das imagens Docker. |
 | Bash | Automação do deploy e rollback. |
 | WSL | Ambiente Linux utilizado no laboratório para executar o runner self-hosted. |
+| PowerShell | Linguagem utilizada em uma implementação alternativa do script de deploy. |
 
 ## Estrutura do projeto
 
@@ -127,6 +128,16 @@ terabits-stackflow/
 ├── requirements.txt
 └── README.md
 ```
+
+## Estratégia de branches
+
+O projeto utiliza branches separadas para organizar o desenvolvimento e manter uma implementação alternativa do script de deploy.
+
+- **`main`:** branch principal, destinada à versão integrada e ao fluxo de deploy automatizado.
+- **`develop`:** branch de desenvolvimento, que contém a implementação atual do processo de deploy utilizando Bash (`deploy.sh`).
+- **`powershell`:** branch independente que mantém uma implementação alternativa do script de deploy utilizando PowerShell (`script.ps1`).
+
+Durante a evolução do projeto, o script PowerShell foi mantido na branch `powershell`, enquanto na `develop` foi substituído pela implementação em Bash. Dessa forma, as duas abordagens ficam separadas, sem interferir no fluxo principal de CI/CD.
 
 ## Aplicação
 
