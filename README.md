@@ -261,6 +261,6 @@ Essas limitações são intencionais e estão alinhadas à proposta de desenvolv
 
 ## Considerações finais
 
-O Terabits stackflow demonstra como ferramentas do ecossistema DevOps podem ser integradas para automatizar etapas importantes do ciclo de entrega de software.
+O Terabits Stackflow demonstra como ferramentas do ecossistema DevOps podem ser integradas para automatizar etapas importantes do ciclo de entrega de software.
 
 A solução reúne testes automatizados, construção e publicação de imagens Docker, deploy e rollback baseado em health checks, buscando reduzir intervenções manuais e aumentar a confiabilidade do processo de implantação.
