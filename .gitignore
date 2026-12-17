@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 .env
 .last_stable_version
+# GitHub Actions Self-hosted Runner
+actions-runner/
