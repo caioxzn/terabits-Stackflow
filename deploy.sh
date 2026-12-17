@@ -85,6 +85,8 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 # Identificar versão estável
+mkdir -p "$(dirname "$VERSION_FILE")"
+
 if [ -f "$VERSION_FILE" ]; then
     PREVIOUS_TAG=$(tr -d '[:space:]' < "$VERSION_FILE")
 else
