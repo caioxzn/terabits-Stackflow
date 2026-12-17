@@ -88,4 +88,4 @@ jobs:
       - name: Executar deploy
         run: |
           chmod +x deploy.sh
-          ./deploy.sh "sha-${{ github.sha }}" --simulate-health-failure
+          ./deploy.sh "sha-${{ github.sha }}"
