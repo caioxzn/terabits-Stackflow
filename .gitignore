@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 .env
+.last_stable_version
+# GitHub Actions Self-hosted Runner
+actions-runner/
