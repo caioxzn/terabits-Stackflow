@@ -88,4 +88,3 @@ jobs:
         run: |
           chmod +x deploy.sh
           ./deploy.sh "sha-${{ github.sha }}"
-s
